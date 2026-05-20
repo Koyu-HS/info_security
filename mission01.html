@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>セキュリティーワードサーチ</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: "Hiragino Kaku Gothic ProN", sans-serif;
+            background-color: #f0f0f0;
+        }
+
+        #container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #header {
+            margin-bottom: 20px;
+        }
+
+        #wordSearch {
+            display: grid;
+            grid-template-columns: repeat(10, 40px);
+            grid-template-rows: repeat(10, 40px);
+            gap: 2px;
+            margin-bottom: 20px;
+        }
+
+        .cell {
+            border: 1px solid black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            background-color: white;
+        }
+
+        .found {
+            background-color: yellow;
+        }
+
+        .selected {
+            background-color: lightblue;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+        }
+
+        #wordCount {
+            margin-bottom: 20px;
+        }
+
+
+        #missionLink {
+            display: none;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="container">
+        <div id="header">
+            <h1>セキュリティーワードサーチ</h1>
+            <p>隠されたセキュリティーに関する用語を見つけましょう！</p>
+        </div>
+        <div id="wordCount">0/5個の単語が隠れています。</div>
+        <div id="wordSearch"></div>
+        <a id="missionLink" href="mission02.html">次のミッションへ</a>
+        <button onclick="checkAnswer()">解答を確認</button>
+
+    </div>
+    <script>
+        const words = ['パスワード', 'クラッカー', 'キーロガー', 'マルウェア', 'クッキー'];
+
+        const wordSearchGrid = document.getElementById('wordSearch');
+        const selectedCells = [];
+
+        const grid = [];
+        const size = 10;
+        let all_words = words.length;
+        let found_words = 0;
+
+        // Create empty grid
+        for (let i = 0; i < size; i++) {
+            const row = [];
+            for (let j = 0; j < size; j++) {
+                row.push({ letter: '', found: false });
+            }
+            grid.push(row);
+        }
+
+        // 単語を設定する
+        words.forEach(word => {
+            let placed = false;
+            while (!placed) {
+                const direction = Math.random() < 0.5 ? 'horizontal' : 'vertical';
+                const x = Math.floor(Math.random() * size);
+                const y = Math.floor(Math.random() * size);
+
+                let dx = 0, dy = 0;
+                if (direction === 'horizontal') {
+                    dx = 1;
+                } else {
+                    dy = 1;
+                }
+
+                let valid = true;
+                let cx = x, cy = y;
+                for (let i = 0; i < word.length; i++) {
+                    if (cx < 0 || cx >= size || cy < 0 || cy >= size || grid[cy][cx].letter !== '') {
+                        valid = false;
+                        break;
+                    }
+                    cx += dx;
+                    cy += dy;
+                }
+
+                if (valid) {
+                    cx = x;
+                    cy = y;
+                    for (let i = 0; i < word.length; i++) {
+                        grid[cy][cx].letter = word[i];
+                        cx += dx;
+                        cy += dy;
+                    }
+                    placed = true;
+                }
+            }
+        });
+
+        // Fill empty cells with random katakana characters
+        for (let i = 0; i < size; i++) {
+            for (let j = 0; j < size; j++) {
+                if (grid[i][j].letter === '') {
+                    grid[i][j].letter = getRandomKatakana();
+                }
+            }
+        }
+
+        // Render grid
+        grid.forEach((row, i) => {
+            row.forEach((cell, j) => {
+                const cellDiv = document.createElement('div');
+                cellDiv.className = 'cell';
+                cellDiv.dataset.row = i;
+                cellDiv.dataset.col = j;
+                cellDiv.innerText = cell.letter;
+                cellDiv.addEventListener('click', () => selectCell(cellDiv));
+                wordSearchGrid.appendChild(cellDiv);
+            });
+        });
+
+        function selectCell(cellDiv) {
+            const row = parseInt(cellDiv.dataset.row);
+            const col = parseInt(cellDiv.dataset.col);
+            const index = selectedCells.findIndex(cell => cell.row === row && cell.col === col);
+
+            if (index === -1) {
+                selectedCells.push({ row, col });
+                cellDiv.classList.add('selected');
+            } else {
+                selectedCells.splice(index, 1);
+                cellDiv.classList.remove('selected');
+            }
+        }
+
+        function checkAnswer() {
+            const selectedWord = selectedCells.map(cell => grid[cell.row][cell.col].letter).join('');
+            if (words.includes(selectedWord)) {
+                found_words++;
+                alert('正解！選択された単語は' + selectedWord + 'です。');
+                selectedCells.forEach(cell => {
+                    const cellDiv = wordSearchGrid.querySelector(`[data-row="${cell.row}"][data-col="${cell.col}"]`);
+                    cellDiv.classList.add('found');
+                });
+                updateWordCount();
+                if (found_words === all_words) {
+                    document.getElementById('missionLink').style.display = 'block';
+                }
+            } else {
+                alert('不正解！選択された単語はリストにありません。');
+            }
+            selectedCells.length = 0;
+            const selectedCellsDivs = wordSearchGrid.querySelectorAll('.selected');
+            selectedCellsDivs.forEach(cellDiv => cellDiv.classList.remove('selected'));
+        }
+
+        function updateWordCount() {
+            document.getElementById('wordCount').innerText = `${found_words}/${all_words}個の単語が隠れています。`;
+        }
+
+        function getRandomKatakana() {
+            const katakanaChars = 'アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン';
+            return katakanaChars.charAt(Math.floor(Math.random() * katakanaChars.length));
+        }
+
+        updateWordCount();
+    </script>
+</body>
+</html>

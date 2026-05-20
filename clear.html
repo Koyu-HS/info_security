@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ミッション完了</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+
+            position: relative;
+        }
+
+        h1, p {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3em;
+            color: #4CAF50;
+            margin: 20px 0;
+        }
+
+        p {
+            font-size: 1.5em;
+            margin: 10px 0;
+            color: #333;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #FFC107;
+            top: -10px;
+            animation: confetti 5s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes confetti {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+
+        #buttons {
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 0 10px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <div id="confettiContainer"></div>
+    <h1>ミッション完了！</h1>
+    <p>すべてのミッションをクリアしました！</p>
+    <p>アンケートに答えてください。</p>
+	<iframe style="z-index: 1;" src="https://docs.google.com/forms/d/e/1FAIpQLSeWIOP6Id5l5zQXaPB9mz3IVW4pSF9hY6De7kH-GO9K8ZHlGA/viewform?embedded=true" width="640" height="885" frameborder="0" marginheight="0" marginwidth="0">読み込んでいます…</iframe>
+
+
+    <div id="buttons">
+        <button onclick="goHome()">ホームに戻る</button>
+        <button onclick="retry()">再挑戦する</button>
+    </div>
+
+    <script>
+        function goHome() {
+            window.location.href = 'index.html';
+        }
+
+        function retry() {
+            window.location.href = 'mission01.html';
+        }
+
+        function createConfetti() {
+            const confettiContainer = document.getElementById('confettiContainer');
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.animationDuration = `${Math.random() * 3 + 2}s`;
+                confetti.style.backgroundColor = getRandomColor();
+                confettiContainer.appendChild(confetti);
+            }
+
+            setTimeout(() => {
+                //stopConfetti(confettiContainer);
+            }, 5000);
+        }
+
+        function stopConfetti(container) {
+            const confettis = container.querySelectorAll('.confetti');
+            confettis.forEach(confetti => {
+                confetti.style.animation = 'none';
+            });
+        }
+
+        function getRandomColor() {
+            const colors = ['#FF5733', '#FFC300', '#DAF7A6', '#C70039', '#900C3F'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        createConfetti();
+    </script>
+</body>
+</html>

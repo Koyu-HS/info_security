@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ランサムウェア模擬体験</title>
+    <style>
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: black;
+            color: red;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 20px;
+            border: 3px solid red;
+        }
+
+        h1 {
+            font-size: 2em;
+            margin-bottom: 0.5em;
+        }
+
+        p {
+            font-size: 1.2em;
+            margin: 1em 0;
+        }
+
+        .btn {
+            padding: 1em 2em;
+            font-size: 1.2em;
+            background-color: red;
+            color: black;
+            border: none;
+            cursor: pointer;
+            margin-top: 1em;
+        }
+
+        .btn:hover {
+            background-color: darkred;
+        }
+
+        .disclaimer {
+            font-size: 0.8em;
+            margin-top: 2em;
+            color: gray;
+        }
+
+        .countdown {
+            font-size: 1.5em;
+            margin: 1em 0;
+        }
+
+        .flag-container {
+            text-align: center;
+            margin: 1em 0;
+        }
+
+        .flag {
+            width: 100px;
+        }
+
+		#countdown-timer{
+			font-size:100px;
+		}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="flag-container">
+            <img src="img/ransam02.jpg" alt="日本国旗" width="150">
+        </div>
+        <h1>あなたのファイルは暗号化されました！</h1>
+        <p>すべてのデータが暗号化され、アクセスできなくなりました。データを復元するには、下記の「入金」ボタンを押して、ビットコインで支払ってください。</p>
+        <p class="countdown">残り時間: <span id="countdown-timer">00:05:00</span></p>
+        <button class="btn" id="pay-button">入金</button>
+        <p class="disclaimer">注意: これは模擬体験です。実際は入金してもデータの暗号を解除されるかはわかりません。</p>
+        <p class="disclaimer">「戻る」ボタンで戻ってください</p>
+    </div>
+
+    <script>
+        // カウントダウンタイマーの設定
+        let countdownTime = 5* 60; // 24時間を秒で表現
+
+        function startCountdown() {
+            const timerElement = document.getElementById('countdown-timer');
+            const interval = setInterval(() => {
+                if (countdownTime <= 0) {
+                    clearInterval(interval);
+                    return;
+                }
+                countdownTime--;
+                const hours = Math.floor(countdownTime / 3600);
+                const minutes = Math.floor((countdownTime % 3600) / 60);
+                const seconds = countdownTime % 60;
+                timerElement.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        document.getElementById('pay-button').addEventListener('click', function() {
+            alert('これは模擬体験です。実際は入金してもデータの暗号を解除されるかはわかりません。');
+        });
+
+        startCountdown();
+    </script>
+</body>
+</html>

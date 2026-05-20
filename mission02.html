@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoS Defense: The Guardian</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+        }
+
+        #container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header {
+            margin-bottom: 20px;
+        }
+
+        #gameArea {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            border: 2px solid black;
+            background-color: white;
+            margin-bottom: 20px;
+            border-radius: 20px;
+        }
+
+        #server {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            background-image: url('img/computer_server.png');
+            background-size: cover;
+            color: white;
+            border: 0px solid black;
+            border-radius: 10px;
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            text-align: center;
+        }
+
+        .attack {
+            position: absolute;
+            background-image: url('img/virus_character.png');
+            background-size: cover;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            color: black; /* 文字色を黒に変更 */
+            font-size: 10px; /* 文字サイズを小さく */
+        }
+
+        #info {
+            display: flex;
+            justify-content: space-between;
+            width: 300px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #successLink {
+            display: none;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        #question {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #question p {
+            margin-bottom: 10px;
+        }
+
+        #keywordContainer {
+            margin-bottom: 20px;
+        }
+
+        #securityMessage {
+            display: none;
+            padding: 10px;
+            margin-top: 20px;
+            background-color: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header>
+            <h1>セキュリティー対策 サーバーを脅威から守ろう！</h1>
+            <p>30秒間、脅威からサーバーを守ましょう。</p>
+            <p>ウィルスをクリックで撃退できます。</p>
+            <p>セキュリティに関する特定のキーワードをキーワード入力欄にいれて「スタート」すると、クリアしやすくなります。</p>
+        </header>
+        <div id="keywordContainer">
+            <input type="text" id="keywordInput" placeholder="キーワードを入力してください">
+            <div id="securityMessage">セキュリティ強化中...</div>
+        </div>
+
+        <div id="gameArea">
+            <div id="server">サーバー</div>
+        </div>
+        <div id="info">
+            <div id="score">スコア: 0</div>
+            <div id="timer">タイム: 30秒</div>
+            <div id="hp">HP: 10</div>
+        </div>
+        <button id="startButton" onclick="startGame()">スタート</button>
+        <div id="question">
+            <p>次の中でサイバーセキュリティの対策として正しいものはどれでしょう？</p>
+            <button onclick="checkAnswer(true)">定期的にソフトウェアをアップデートする</button>
+            <button onclick="checkAnswer(false)">怪しいメールのリンクをクリックする</button>
+        </div>
+        <a id="successLink" href="mission03.html">次のミッションへ</a>
+    </div>
+    <script>
+        let score = 0;
+        let timer = 30;
+        let hp = 10;
+        let gameInterval;
+        let attackIntervals = [];
+        let keyword = "";
+        let isSecurityEnhanced = false;
+
+        // ゲーム開始
+        function startGame() {
+            score = 0;
+            timer = 30;
+            hp = 10;
+            document.getElementById('score').innerText = `スコア: ${score}`;
+            document.getElementById('timer').innerText = `タイム: ${timer}秒`;
+            document.getElementById('hp').innerText = `HP: ${hp}`;
+            document.getElementById('startButton').disabled = true;
+            keyword = document.getElementById('keywordInput').value.trim().toLowerCase();
+            isSecurityEnhanced = (keyword === "ファイアウォール" || keyword === "ウィルス対策ソフト" || keyword === "ウイルス対策ソフト"|| keyword === "ウイルス対策ソフトウェア"|| keyword === "ウィルス対策ソフトウェア");
+
+            if (isSecurityEnhanced) {
+                document.getElementById('securityMessage').style.display = 'block';
+            } else {
+                document.getElementById('securityMessage').style.display = 'none';
+            }
+
+            gameInterval = setInterval(updateTimer, 1000);
+            const spawnRate = isSecurityEnhanced ? 1500 : Math.random() * 500 + 100;
+            attackIntervals.push(setInterval(spawnAttack, spawnRate));
+        }
+
+        // タイマーの更新
+        function updateTimer() {
+            if (timer > 0) {
+                timer--;
+                document.getElementById('timer').innerText = `タイム: ${timer}秒`;
+            } else {
+                endGame(true);
+            }
+        }
+
+        // 敵の生成
+        function spawnAttack() {
+            const attackTypes = ['マルウェア', 'ウィルス', 'トロイの木馬', 'ワーム', 'スパイウェア', 'ランサムウェア'];
+            const attackType = attackTypes[Math.floor(Math.random() * attackTypes.length)];
+
+            const attack = document.createElement('div');
+            attack.className = 'attack';
+            attack.style.top = '0';
+            attack.style.left = `${Math.random() * 550}px`;
+            attack.isClicked = false;
+            attack.onclick = () => {
+                attack.isClicked = true;
+                attack.remove();
+                score++;
+				if(isSecurityEnhanced)score+=parseInt(Math.random() * 5+1);
+                document.getElementById('score').innerText = `スコア: ${score}`;
+            };
+            document.getElementById('gameArea').appendChild(attack);
+
+            const speed = isSecurityEnhanced ? Math.random() * 1 + 1 : Math.random() * 2 + 2;
+            const angle = Math.random() * 2 * Math.PI;
+            let step = 0;
+            const attackMove = () => {
+                if (!document.body.contains(attack)) return; // 要素が削除された場合に終了
+
+                let top = parseFloat(attack.style.top);
+                let left = parseFloat(attack.style.left);
+
+                if (step < 50) {
+                    top += speed;
+                    left += speed * Math.sin(angle);
+                } else {
+                    const server = document.getElementById('server');
+                    const serverRect = server.getBoundingClientRect();
+                    const attackRect = attack.getBoundingClientRect();
+                    const deltaX = (serverRect.left + serverRect.width / 2) - (attackRect.left + attackRect.width / 2);
+                    const deltaY = (serverRect.top + serverRect.height / 2) - (attackRect.top + attackRect.height / 2);
+                    const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
+                    top += (deltaY / distance) * speed;
+                    left += (deltaX / distance) * speed;
+                }
+
+                attack.style.top = `${top}px`;
+                attack.style.left = `${left}px`;
+                step++;
+
+                if (top > 550 || left < -50 || left > 550) {
+                    attack.remove();
+                } else if (top >= 500 && !attack.isClicked) {
+                    hp--;
+                    document.getElementById('hp').innerText = `HP: ${hp}`;
+                    attack.remove();
+                    if (hp <= 0) {
+                        endGame(false);
+                    }
+                } else {
+                    requestAnimationFrame(attackMove);
+                }
+            };
+            requestAnimationFrame(attackMove);
+
+            // 敵のタイプを表示
+            const attackText = document.createElement('span');
+            attackText.innerText = attackType;
+            attackText.style.position = 'relative';
+            attackText.style.top = '25px';
+            attack.appendChild(attackText);
+        }
+
+        // ゲーム終了
+        function endGame(isLost) {
+	    console.log(isLost);
+            clearInterval(gameInterval);
+            attackIntervals.forEach(interval => clearInterval(interval));
+
+            // すべての敵を削除
+            const attacks = document.querySelectorAll('.attack');
+            attacks.forEach(attack => attack.remove());
+
+            if (isLost) {
+                alert(`ゲーム終了。\nあなたのスコアは ${score} です。`);
+                showQuestion();
+            } else {
+               alert(`サーバーがダウンしました！\nあなたのスコアは ${score} です！`);
+            }
+            document.getElementById('startButton').disabled = false;
+        }
+
+        // 確認問題を表示
+        function showQuestion() {
+            document.getElementById('question').style.display = 'flex';
+        }
+
+        // 回答をチェック
+        function checkAnswer(isCorrect) {
+            if (isCorrect) {
+                document.getElementById('question').style.display = 'none';
+                document.getElementById('successLink').style.display = 'block';
+            } else {
+                alert('不正解です。ゲームをリセットします。');
+                document.getElementById('question').style.display = 'none';
+                resetGame();
+            }
+        }
+
+        // ゲームリセット
+        function resetGame() {
+            score = 0;
+            timer = 30;
+            hp = 10;
+            document.getElementById('score').innerText = `スコア: ${score}`;
+            document.getElementById('timer').innerText = `タイム: ${timer}秒`;
+            document.getElementById('hp').innerText = `HP: ${hp}`;
+            document.getElementById('startButton').disabled = false;
+        }
+    </script>
+</body>
+</html>

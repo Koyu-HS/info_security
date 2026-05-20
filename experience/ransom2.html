@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>模擬ランサムウェア画面</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #440000, #000000);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        #ransomware {
+            position: relative;
+/*              background-color: #222;;*/
+            background-color: #8b0000;
+
+            border: 2px solid red;
+            padding: 20px;
+            width: 80%;
+/*            max-width: 800px;*/
+            box-shadow: 0 0 10px red;
+            display: flex;
+            flex-direction: row;
+        }
+
+        #left-section {
+            flex: 1;
+            padding: 20px;
+            border-right: 2px solid red;
+        }
+
+        #right-section {
+            display: flex;
+            flex: 2;
+            padding: 20px;
+            flex-direction: column;
+            justify-content: space-between;
+			width:600px;
+        }
+
+		#right-section-info{
+			margin:10px auto;
+			border:1px solid;
+			background-color:#fff;
+			color:#000;
+		}
+
+        #left-section h1 {
+            color: red;
+            text-align: center;
+        }
+
+        .payment-info {
+            margin-top: 20px;
+        }
+
+        .paybutton {
+            background-color: red;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .paybutton:hover {
+            background-color: darkred;
+        }
+
+        #lock-icon {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 24px;
+        }
+
+        #timer {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 18px;
+        }
+
+        #payment-section {
+            text-align: right;
+        }
+
+
+
+        .countdown {
+            font-size: 16px;
+            margin: 1em 0;
+        }
+
+		#countdown-timer,#countdown-timer2{
+			font-size:30px;
+		}
+
+		.box{
+			margin-top:15px;
+			border:2px solid #fff;
+		}
+
+    </style>
+</head>
+<body>
+    <div id="ransomware">
+        <div id="left-section">
+        	<div style="margin:0px auto;"><img src="img/kkrn_icon_kagi_1.png" width="250"></div>
+			<div class="box">
+				<p style="color:yellow;">Payment will be raised on<br>支払いが発生する</p>
+				<p class="countdown"><span id="countdown-timer">00:05:00</span></p>
+			</div>
+			<div class="box">
+				<p style="color:yellow;">Your files will be lost on<br>ファイルが失われる</p>
+				<p class="countdown"><span id="countdown-timer2">00:08:00</span></p>
+			</div>
+
+        </div>
+        <div id="right-section">
+            <h1>Oops, your files have been encrypted!</h1>
+            <h1 style="font-size:15px;">あなたのファイルは暗号化された。</h1>
+            <div id="right-section-info" style="overflow: auto; height: 280px;">
+	            <div class="payment-info" style="text-align:left;">
+
+					<h2>コンピュータに何が起こったのか？</h2>
+
+					<p>大切なファイルが暗号化されました。あなたの文書、写真、動画、データベース、その他のファイルの多くが、暗号化されたためアクセスできなくなっています。もしかすると、ファイルを回復する方法を探している最中かもしれませんが、時間を無駄にしないでください。私たちの復号サービスなしには、あなたのファイルを回復することはできません。</p>
+
+					<p>ファイルを復号するためには、Bitcoinで私たちに支払う必要があります。</p>
+
+	                <h2>注意事項</h2>
+
+					<p>コンピュータをシャットダウンしないでください。</p>
+					<p>このプログラムを削除しようとしないでください。</p>
+					<p>私たちの助けを借りずにファイルを回復しようとしないでください。</p>
+
+
+
+	            </div>
+
+
+            </div>
+			<div class="box" style="text-align:left;">
+				<img src="img/bitcoin.png" style="float:left;height:80px;margin-right:20px;margin-top:3px;">
+                <p>Send $300 worth of Bitcoin to the following address:</p>
+                <p><strong style="border:1px solid;">1A2b3C4d5E6F7G8H9I0j1K2L3M4N5O6P7Q</strong><button>COPY</button></p>
+
+
+			</div>
+
+
+            <div id="payment-section">
+                <button onclick="decryptFiles()" class="paybutton" style="margin-top:15px;">入金する</button>
+            </div>
+
+			<p>注意: これは模擬体験です。実際は入金してもデータの暗号を解除されるかはわかりません。</p>
+
+
+        </div>
+    </div>
+    <script>
+        function decryptFiles() {
+            //alert("Thank you for your payment. Your files will now be decrypted.");
+            alert('これは模擬体験です。実際は入金してもデータの暗号を解除されるかはわかりません。');
+
+        }
+
+        // カウントダウンタイマーの設定
+        let countdownTime = 5* 60; // 24時間を秒で表現
+        let countdownTime2 = 8* 60; // 24時間を秒で表現
+
+        function startCountdown() {
+            const timerElement = document.getElementById('countdown-timer');
+            const interval = setInterval(() => {
+                if (countdownTime <= 0) {
+                    clearInterval(interval);
+                    return;
+                }
+                countdownTime--;
+                const hours = Math.floor(countdownTime / 3600);
+                const minutes = Math.floor((countdownTime % 3600) / 60);
+                const seconds = countdownTime % 60;
+                timerElement.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+
+        function startCountdown2() {
+            const timerElement = document.getElementById('countdown-timer2');
+            const interval = setInterval(() => {
+                if (countdownTime2 <= 0) {
+                    clearInterval(interval);
+                    return;
+                }
+                countdownTime2--;
+                const hours = Math.floor(countdownTime2 / 3600);
+                const minutes = Math.floor((countdownTime2 % 3600) / 60);
+                const seconds = countdownTime2 % 60;
+                timerElement.textContent = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        startCountdown();
+        startCountdown2();
+    </script>
+</body>
+</html>

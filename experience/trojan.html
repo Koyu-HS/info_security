@@ -1,0 +1,93 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>トロイの木馬について学ぶ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-color: #f0f0f0;
+        }
+
+        header {
+            background-color: #4C2E30;
+            color: white;
+            width: 100%;
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        main {
+            width: 90%;
+            max-width: 800px;
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #4C2E30;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 10px 0;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+            background-color: #4C2E30;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>トロイの木馬について学ぶ</h1>
+    </header>
+    <main>
+        <section>
+            <h2>トロイの木馬の仕組み</h2>
+            <p>トロイの木馬は悪意のあるソフトウェアで、正当なプログラムとして偽装され、ユーザーのコンピュータに侵入します。ユーザーがトロイの木馬を実行すると、攻撃者がシステムにアクセスできるようになります。</p>
+			<p>システムに不正に侵入し、攻撃者が容易に再侵入するために設置する入口を<font color="red">バックドア</font>という</p>
+            <img src="img/trojan01.png" alt="トロイの木馬のイメージ">
+        </section>
+        <section>
+            <h2>トロイの木馬の危険性</h2>
+            <p>トロイの木馬は、個人情報の盗難、システムの制御、さらには他のマルウェアのインストールなど、多くの危険性があります。感染すると、個人データが流出し、経済的な損失を被る可能性があります。</p>
+			<p>トロイの木馬の被害例</p>
+			<ul>
+				<li>他のマルウェアやランサムウェアに感染</li>
+				<li>端末内の盗み見れるので、アカウントのパスワードや保存された画像、個人情報等を盗み見られる</li>
+				<li>端末を操作し、アプリの不正操作</li>
+				<li>端末を遠隔操作、Dos攻撃に利用されたり、スパムメールの送信に利用されたり、掲示板に勝手に書きこんだりされる。（<font color="red">踏み台攻撃</font>という）</li>
+            	<img src="img/trojan02.png" alt="トロイの木馬のイメージ">
+			</ul>
+        </section>
+        <section>
+            <h2>トロイの木馬の名前の由来</h2>
+            <p>「トロイの木馬」の名前は、ギリシャ神話に由来しています。この物語では、ギリシャ軍はトロイアに巨大な木馬を贈り、それが平和の象徴であると信じさせました。しかし、その木馬の中には兵士たちが隠れており、内部からの手引きによりトロイア城砦を陥落させて戦争に勝利を収めました。同様に、コンピュータウイルスの「トロイの木馬」は、有用なプログラムやデータファイルに偽装されている一方で、内部に悪意のある機能を隠し持っています。</p>
+            <img src="img/trojan03.jpg" alt="トロイの木馬の歴史">
+        </section>
+        <button onclick="location.href='../mission03.html'">ミッション3に戻る</button>
+    </main>
+</body>
+</html>

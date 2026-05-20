@@ -1,0 +1,91 @@
+﻿<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>アラートループ模擬体験</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1em 0;
+        }
+
+        main {
+            padding: 2em;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        .start-screen, .end-screen {
+            text-align: center;
+        }
+
+        button {
+            padding: 1em 2em;
+            font-size: 1em;
+            margin-top: 1em;
+            cursor: pointer;
+            border: none;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>アラートループ模擬体験</h1>
+    </header>
+    <main>
+        <section class="start-screen">
+            <h2>アラートループを開始しますか？</h2>
+            <button id="start-alert-loop">スタート</button>
+        </section>
+        <section class="end-screen" style="display: none;">
+            <h2>アラートループが実行されています</h2>
+            <button id="stop-alert-loop">終了</button>
+        </section>
+    </main>
+    <script>
+        let alertLoop;
+
+        document.getElementById('start-alert-loop').addEventListener('click', function() {
+            document.querySelector('.start-screen').style.display = 'none';
+            document.querySelector('.end-screen').style.display = 'block';
+            startAlertLoop();
+        });
+
+        document.getElementById('stop-alert-loop').addEventListener('click', function() {
+            stopAlertLoop();
+            alert('アラートループが終了しました。');
+            document.querySelector('.start-screen').style.display = 'block';
+            document.querySelector('.end-screen').style.display = 'none';
+        });
+
+        function startAlertLoop() {
+            alertLoop = setInterval(function() {
+                alert('これはアラートループの模擬体験です。終了するには「終了」ボタンをクリックしてください。');
+            }, 1000);
+        }
+
+        function stopAlertLoop() {
+            clearInterval(alertLoop);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>不審なファイルを見つけ出せ！</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            text-align: center;
+        }
+
+        #gameArea {
+            position: relative;
+            width: 600px;
+            height: 600px;
+            border: 2px solid black;
+            background-color: white;
+            margin-bottom: 20px;
+            border-radius: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .file {
+            width: 100px;
+            height: 120px;
+            background-color: lightgray;
+            cursor: pointer;
+            margin: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 14px;
+            color: black;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .file img {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 10px;
+        }
+
+        #info {
+            display: flex;
+            justify-content: space-between;
+            width: 450px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <header>
+            <h1>不審なファイルを見つけ出せ！</h1>
+            <p>疑わしいファイルを避けて、正しいファイルを見つけましょう！</p>
+        </header>
+        <div id="info">
+            <div id="score">スコア: 0</div>
+            <div id="timer">タイム: 30秒</div>
+            <div id="remainingFiles">残りの正しいファイル: 0</div>
+        </div>
+        <button id="startButton" onclick="startGame()">スタート</button>
+        <div id="gameArea"></div>
+    </div>
+    <script>
+        let score = 0;
+        let timer = 30;
+        let correctFilesCount = 0;
+        let totalCorrectFiles = 0;
+        let gameInterval;
+        const fileTypes = ['normal', 'trojan', 'ransomware'];
+        const fileNames = {
+            normal: ['report.docx', 'budget.xlsx', 'presentation.pptx', 'invoice.pdf'],
+            trojan: ['game.exe', 'setup.exe', 'crack.zip'],
+            ransomware: ['invoice.pdf', 'document.pdf', 'photo.jpg','report.docx', 'budget.xlsx', 'presentation.pptx']
+        };
+        const icons = {
+            pdf: 'img/pdf.png',
+            docx: 'img/docx.png',
+            xlsx: 'img/xlsx.png',
+            pptx: 'img/pptx.png',
+            exe: 'img/exe.png',
+            jpg: 'img/jpeg.png',
+            zip: 'img/zip.png'
+        };
+
+        function startGame() {
+            score = 0;
+            timer = 30;
+            correctFilesCount = 0;
+            document.getElementById('score').innerText = `スコア: ${score}`;
+            document.getElementById('timer').innerText = `タイム: ${timer}秒`;
+            document.getElementById('startButton').disabled = true;
+            populateFiles();
+
+            gameInterval = setInterval(updateTimer, 1000);
+        }
+
+        function updateTimer() {
+            if (timer > 0) {
+                timer--;
+                document.getElementById('timer').innerText = `タイム: ${timer}秒`;
+            } else {
+                endGame();
+            }
+        }
+
+        function populateFiles() {
+            const gameArea = document.getElementById('gameArea');
+            gameArea.innerHTML = '';
+            totalCorrectFiles = 0;
+            for (let i = 0; i < 20; i++) {
+                const fileType = fileTypes[Math.floor(Math.random() * fileTypes.length)];
+                let fileName = fileNames[fileType][Math.floor(Math.random() * fileNames[fileType].length)];
+                const fileExtension = fileName.split('.').pop();
+                const icon = icons[fileExtension];
+                const file = document.createElement('div');
+
+                if (fileType === 'normal') totalCorrectFiles++;
+				if (fileType === 'ransomware') {
+				    fileName = fileName.replace(/\.[^/.]+$/, ".exe");
+				}
+
+
+                file.className = 'file';
+                file.dataset.type = fileType;
+                file.dataset.extension = fileExtension;
+                file.onclick = () => openFile(file);
+
+                const img = document.createElement('img');
+                img.src = icon;
+                file.appendChild(img);
+
+                const text = document.createElement('div');
+                text.innerText = fileName;
+                file.appendChild(text);
+
+                gameArea.appendChild(file);
+            }
+            document.getElementById('remainingFiles').innerText = `残りの正しいファイル: ${totalCorrectFiles}`;
+        }
+
+        function openFile(file) {
+            const fileType = file.dataset.type;
+            const fileExtension = file.dataset.extension;
+            const icon = icons[fileExtension];
+            const isVirus = (fileType === 'trojan' || fileType === 'ransomware') && icon;
+
+            if (fileType === 'normal' && !isVirus) {
+                score += 10;
+                correctFilesCount++;
+                if (correctFilesCount === totalCorrectFiles) {
+                    setTimeout(() => {
+                        window.location.href = 'clear.html';
+                    }, 500);
+                }
+            } else if (fileType === 'trojan' && isVirus) {
+                score -= 20;
+                alert('トロイの木馬に感染しました！');
+                setTimeout(() => {
+                    window.location.href = 'experience/trojan.html';
+                }, 2000);
+            } else if (fileType === 'ransomware' && isVirus) {
+                score -= 50;
+                alert('ランサムウェアに感染しました！ファイルがロックされました！');
+                setTimeout(() => {
+                    window.location.href = 'experience/ransom.html';
+                }, 2000);
+            }
+            document.getElementById('score').innerText = `スコア: ${score}`;
+            document.getElementById('remainingFiles').innerText = `残りの正しいファイル: ${totalCorrectFiles - correctFilesCount}`;
+            file.style.visibility = 'hidden';
+        }
+
+        function endGame() {
+            clearInterval(gameInterval);
+            alert(`ゲーム終了！あなたのスコアは ${score} です。`);
+            document.getElementById('startButton').disabled = false;
+			window.location.href = 'mission03.html';
+        }
+    </script>
+</body>
+</html>
